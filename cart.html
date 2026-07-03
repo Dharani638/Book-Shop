@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart</title>
+<link rel="stylesheet" href="footer.css">
+
+<style>
+:root {
+  --bg: #f7f3ed;
+  --surface: #fffaf3;
+  --text: #241f1a;
+  --muted: #6f6459;
+  --line: rgba(36, 31, 26, 0.12);
+  --accent: #0f766e;
+  --rose: #b9465f;
+  --shadow: 0 16px 36px rgba(36, 31, 26, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #fffaf3 0%, var(--bg) 55%, #edf6f3 100%);
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 1.5rem;
+  font-size: clamp(1rem, 7vw, 4rem);
+}
+
+#cart-container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+#cart-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 220px));
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+#total {
+  text-align: center;
+  margin: 2rem 0 0;
+  color: var(--accent);
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+}
+
+.cart {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--shadow);
+  padding: 0.9rem;
+}
+
+.cart h3 {
+  min-height: 2.4em;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cart p {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.cart img {
+  width: min(100%, 200px);
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  box-shadow: 0 10px 22px rgba(36, 31, 26, 0.14);
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rose);
+  color: white;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  background: #9f3750;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 1rem;
+  }
+
+  #cart-items {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .cart {
+    padding: 0.75rem;
+  }
+
+  .cart img {
+    width: min(100%, 118px);
+  }
+}
+</style>
+</head>
+
+<body>
+<h1>Your Cart</h1>
+
+<div id="cart-container">
+  <div id="cart-items"></div>
+  <h2 id="total"></h2>
+</div>
+
+<footer class="global-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><span>&#128218;</span><strong>BookShop</strong></a>
+      <p>Books for classes, careers, code, and cozy weekend reading.</p>
+    </div>
+    <div class="footer-column">
+      <h3>Shop</h3>
+      <a href="books.html?category=academics">Academics</a>
+      <a href="books.html?category=competitive">Competitive</a>
+      <a href="books.html?category=technology">Technology</a>
+    </div>
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <a href="books.html?category=fiction">Fiction</a>
+      <a href="books.html?category=nonfiction">Nonfiction</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="footer-column">
+      <h3>Support</h3>
+      <a href="info.html?page=about">About Us</a>
+      <a href="info.html?page=contact">Contact Us</a>
+      <a href="info.html?page=help">Help</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BookShop. All rights reserved.</span>
+    <a href="info.html?page=connect">Connect with us</a>
+  </div>
+</footer>
+
+<script>
+function loadCart(){
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let container = document.getElementById("cart-items");
+  let totalElement = document.getElementById("total");
+
+  let total = 0;
+
+  container.innerHTML = "";
+
+  if (!cart || cart.length === 0) {
+
+  container.style.display = "flex";
+  container.style.justifyContent = "center";
+  container.style.alignItems = "center";
+  container.style.height = "200px";
+
+  container.innerHTML = `
+    <h3 style="
+      text-align: center;
+	  font-size:30px;
+      color: purple;
+      white-space: nowrap;
+      margin: 0;
+      width: 100%;
+    ">
+      Empty
+    </h3>
+  `;
+
+  totalElement.innerText = "";
+  return;
+}
+  cart.forEach((item,index)=>{
+
+    // ✅ Handles ₹, $, or any symbol
+    let price = Number(item.price?.replace(/[^\d]/g, "")) || 0;
+    total += price;
+
+    container.innerHTML += `
+      <div class="cart">
+        <img src="${item.img ? item.img : 'https://via.placeholder.com/100'}">
+        <h3>${item.name || 'No Name'}</h3>
+        <p>${item.price || '₹0'}</p>
+        <button onclick="removeItem(${index})">Remove</button>
+      </div>
+    `;
+  });
+
+  totalElement.innerText = "Total: ₹" + total;
+}
+
+// REMOVE
+function removeItem(index){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  loadCart();
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

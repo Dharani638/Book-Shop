@@ -1,0 +1,118 @@
+.global-footer {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 3rem auto 0;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid rgba(36, 31, 26, 0.12);
+  border-radius: 1.2rem 1.2rem 0 0;
+  background: rgba(255, 255, 255, 0.78);
+  color: #241f1a;
+  box-shadow: 0 -12px 35px rgba(36, 31, 26, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, minmax(140px, 1fr));
+  gap: clamp(1rem, 4vw, 2rem);
+}
+
+.footer-brand {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-decoration: none;
+  color: #241f1a;
+}
+
+.footer-logo span:first-child {
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #241f1a;
+  color: #fffaf3;
+}
+
+.footer-brand p,
+.footer-column p,
+.footer-bottom {
+  color: #6f6459;
+  line-height: 1.6;
+}
+
+.footer-brand p,
+.footer-column p {
+  margin: 0;
+}
+
+.footer-column h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.footer-column a {
+  display: block;
+  width: fit-content;
+  margin: 0.45rem 0;
+  color: #6f6459;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: #0f766e;
+  transform: translateX(2px);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(36, 31, 26, 0.12);
+  font-size: 0.92rem;
+}
+
+.footer-bottom a {
+  color: #0f766e;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (max-width: 820px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 540px) {
+  .global-footer {
+    width: calc(100% - 1rem);
+    margin-top: 2rem;
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    display: grid;
+  }
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="footer.css">
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --text: #241f1a;
+      --muted: #6f6459;
+      --line: rgba(36, 31, 26, 0.12);
+      --accent: #0f766e;
+      --shadow: 0 18px 45px rgba(36, 31, 26, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #fffaf3 0%, var(--bg) 55%, #edf6f3 100%);
+      padding: 1rem;
+    }
+
+    .container {
+      width: min(430px, 100%);
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.6rem, 6vw, 2.5rem);
+      text-align: center;
+    }
+
+    input,
+    button {
+      width: 100%;
+      border-radius: 999px;
+      font: inherit;
+    }
+
+    input {
+      border: 1px solid var(--line);
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.8rem;
+      outline: 0;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+    }
+
+    button {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    #message {
+      min-height: 1.5rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create account</h2>
+    <input type="text" id="name" placeholder="Your name">
+    <input type="text" id="email" placeholder="Mobile number or email">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="repassword" placeholder="Re-enter password">
+    <button class="save-btn" onclick="createAccount()">Save</button>
+    <p id="message"></p>
+  </div>
+
+  <footer class="global-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo"><span>&#128218;</span><strong>BookShop</strong></a>
+        <p>Books for classes, careers, code, and cozy weekend reading.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="books.html?category=academics">Academics</a>
+        <a href="books.html?category=competitive">Competitive</a>
+        <a href="books.html?category=technology">Technology</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="books.html?category=fiction">Fiction</a>
+        <a href="books.html?category=nonfiction">Nonfiction</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="info.html?page=about">About Us</a>
+        <a href="info.html?page=contact">Contact Us</a>
+        <a href="info.html?page=help">Help</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BookShop. All rights reserved.</span>
+      <a href="info.html?page=connect">Connect with us</a>
+    </div>
+  </footer>
+
+  <script>
+    function createAccount() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const repassword = document.getElementById("repassword").value;
+
+      if (!name || !email || !password || !repassword) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      if (password !== repassword) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      localStorage.setItem("user", name);
+      localStorage.setItem("tempUser", email);
+      document.getElementById("message").innerText = "Account created successfully. Please sign in.";
+
+      setTimeout(function () {
+        window.location.href = "signin.html";
+      }, 900);
+    }
+  </script>
+</body>
+</html>

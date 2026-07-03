@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookShop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="footer.css">
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-mark">BookShop</div>
+  </div>
+
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="BookShop home">
+      <span class="logo-icon">&#128218;</span>
+      <span>BookShop</span>
+    </a>
+
+    <form class="search-bar" id="searchForm">
+      <input type="search" id="searchInput" placeholder="Search books..." autocomplete="off">
+      <button type="submit" id="searchBtn" aria-label="Search">Search</button>
+    </form>
+
+    <nav class="header-actions" aria-label="Quick actions">
+      <button class="location-button" type="button" onclick="openPopup()">
+        <img src="./assets/location.png" alt="">
+        <span>
+          <small id="delivery-text">Delivery location</small>
+          <strong id="update-location">Update location</strong>
+        </span>
+      </button>
+
+      <button class="plain-action" type="button" onclick="goToLogin()">Sign in</button>
+
+      <button class="cart-action" type="button" onclick="goToCart()" aria-label="Open cart">
+        <img src="./assets/cart.png" alt="">
+        <span id="cart-count"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Fresh reads, exam prep, and everyday learning</p>
+        <h1>Find your next book in seconds.</h1>
+        <p class="hero-text">Explore academic, competitive, fiction, nonfiction, and technology books with a cleaner shopping experience built for every screen.</p>
+        <div class="hero-actions">
+          <a href="books.html?category=academics" class="primary-link">Browse academics</a>
+          <a href="books.html?category=fiction" class="secondary-link">Explore fiction</a>
+        </div>
+      </div>
+      <div class="hero-stack" aria-label="Featured categories">
+        <img src="./assets/1.jpg" alt="Academic books">
+        <img src="./assets/3.jpg" alt="Fiction books">
+        <img src="./assets/5.jpg" alt="Technology books">
+      </div>
+    </section>
+
+    <section class="categories" aria-labelledby="category-title">
+      <div class="section-heading">
+        <p class="eyebrow">Shop by shelf</p>
+        <h2 id="category-title">Popular Categories</h2>
+      </div>
+
+      <div class="category-grid">
+        <a class="category-card" href="books.html?category=academics">
+          <img src="./assets/1.jpg" alt="Academics">
+          <span>Academics</span>
+          <small>Starting $100</small>
+        </a>
+        <a class="category-card" href="books.html?category=competitive">
+          <img src="./assets/2.jpg" alt="Competitive exams">
+          <span>Competitive</span>
+          <small>Starting $100</small>
+        </a>
+        <a class="category-card" href="books.html?category=fiction">
+          <img src="./assets/3.jpg" alt="Fiction">
+          <span>Fiction</span>
+          <small>Starting $100</small>
+        </a>
+        <a class="category-card" href="books.html?category=nonfiction">
+          <img src="./assets/4.jpg" alt="Nonfiction">
+          <span>Nonfiction</span>
+          <small>Starting $100</small>
+        </a>
+        <a class="category-card" href="books.html?category=technology">
+          <img src="./assets/5.jpg" alt="Technology">
+          <span>Technology</span>
+          <small>Starting $100</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="global-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo"><span>&#128218;</span><strong>BookShop</strong></a>
+        <p>Books for classes, careers, code, and cozy weekend reading.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="books.html?category=academics">Academics</a>
+        <a href="books.html?category=competitive">Competitive</a>
+        <a href="books.html?category=technology">Technology</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="books.html?category=fiction">Fiction</a>
+        <a href="books.html?category=nonfiction">Nonfiction</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="info.html?page=about">About Us</a>
+        <a href="info.html?page=contact">Contact Us</a>
+        <a href="info.html?page=help">Help</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BookShop. All rights reserved.</span>
+      <a href="info.html?page=connect">Connect with us</a>
+    </div>
+  </footer>
+
+  <div id="location-popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="location-title">
+    <div class="popup-content">
+      <button class="popup-close" type="button" onclick="closePopup()" aria-label="Close">&times;</button>
+      <h2 id="location-title">Choose your location</h2>
+      <p>Sign in to use saved addresses and faster delivery options.</p>
+      <button class="primary-button" type="button" onclick="goToLogin()">Sign in to continue</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

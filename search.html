@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results</title>
+  <link rel="stylesheet" href="footer.css">
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --surface: #fffaf3;
+      --text: #241f1a;
+      --muted: #6f6459;
+      --line: rgba(36, 31, 26, 0.12);
+      --accent: #0f766e;
+      --shadow: 0 16px 36px rgba(36, 31, 26, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #fffaf3 0%, var(--bg) 55%, #edf6f3 100%);
+      padding: clamp(1rem, 4vw, 3rem);
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 1.5rem;
+      font-size: clamp(2rem, 7vw, 4rem);
+    }
+
+    #results {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .book {
+      display: grid;
+      gap: 0.7rem;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .book img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      cursor: pointer;
+    }
+
+    .book h3 {
+      min-height: 2.4em;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .book p {
+      margin: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      background: #0b5f59;
+      transform: translateY(-1px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<h1>Search Results</h1>
+<div id="results"></div>
+
+<footer class="global-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><span>&#128218;</span><strong>BookShop</strong></a>
+      <p>Books for classes, careers, code, and cozy weekend reading.</p>
+    </div>
+    <div class="footer-column">
+      <h3>Shop</h3>
+      <a href="books.html?category=academics">Academics</a>
+      <a href="books.html?category=competitive">Competitive</a>
+      <a href="books.html?category=technology">Technology</a>
+    </div>
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <a href="books.html?category=fiction">Fiction</a>
+      <a href="books.html?category=nonfiction">Nonfiction</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="footer-column">
+      <h3>Support</h3>
+      <a href="info.html?page=about">About Us</a>
+      <a href="info.html?page=contact">Contact Us</a>
+      <a href="info.html?page=help">Help</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BookShop. All rights reserved.</span>
+    <a href="info.html?page=connect">Connect with us</a>
+  </div>
+</footer>
+
+<script>
+const booksData = {
+  academics: {
+  
+    engineering: [
+      {
+        name: "Basic Electrical engineering",
+        price: "$120",
+        img: "./books/academics/engineering/1.jpg",
+        description:"This book is designed based on AICTE model curriculum for under-graduate (B.Tech/BE/ Diploma) students of all branches, those who study Basic Electrical Engineering as one of the subjects in their curriculum. The primary goal of this book is to establish a firm understanding of the basic laws of Electric Circuits, Network Theorems, Resonance, Three-phase circuits, Transformers, Electrical Machines, Power converters, Electrical Power Generation, Transmission & Distribution and Electrical Installation."
+      },
+	  {
+        name: "Satellite Communications",
+        price: "$150",
+        img: "./books/academics/engineering/10.jpg",
+        description: "Satellite Communications Systems: Systems, Techniques and Technology (6th Edition) by Gérard Maral, Michel Bousquet, and Zhili Sun is a comprehensive guide to modern satellite engineering, published by Wiley in 2020."
+      },
+      
+	  {
+        name: "Engineering Chemistry",
+        price: "$150",
+        img: "./books/academics/engineering/2.jpg",
+        description: "Based on S. Chand Publishings catalog, A Textbook of Engineering Chemistry is a widely used, comprehensive textbook designed for first-year engineering students across various branches . While the most prominently cited editions and popular versions are authored by Dr. S.S. Dara and Dr. S.S. Umare, the book is designed for students professional requirements after entering practical life."
+      },
+	  {
+        name: "Signals & Systems",
+        price: "$150",
+        img: "./books/academics/engineering/3.jpg",
+        description: "Signals and Systems (2nd Edition) by Alan V. Oppenheim, Alan S. Willsky, and S. Hamid Nawab is a premier textbook providing a comprehensive, foundational introduction to analog and digital signal processing, featuring parallel coverage of continuous-time and discrete-time signals. "
+      },
+	  {
+        name: "Engineering Mathematics",
+        price: "$150",
+        img: "./books/academics/engineering/4.jpg",
+        description: "Engineering mathematics is a branch of applied mathematics focusing on mathematical methods and techniques—such as calculus, linear algebra, and differential equations—used in engineering and industry to solve complex, practical problems."
+      },
+	  {
+        name: "CSE Spectrum",
+        price: "$150",
+        img: "./books/academics/engineering/5.jpg",
+        description: "The Sia Publishers B.Tech III-Year I-Sem (CSE) Spectrum All-In-One Journal for JNTU-Hyderabad is a popular, low-cost comprehensive guide designed for engineering students preparing for semester exams."
+      },
+	  {
+        name: "Control Systems",
+        price: "$150",
+        img: "./books/academics/engineering/6.jpg",
+        description: "This book provides an integrated treatment of continuous-time and discrete-time systems. It emphasizes the interdisciplinary nature of the subject and examples have been drawn from various engineering disciplines to illustrate the basic system concepts. In particular, the book deals with the modeling of practical systems involving various hardware."
+      },
+	  {
+        name: "Network Theory",
+        price: "$150",
+        img: "./books/academics/engineering/7.jpg",
+        description: "Network Theory: A Simplified Approach by Dr. Shylashree N., A.S. Mamatha, Abhay Deshpande, and V. Sridhar is a 2019/2020 textbook published by Medtech/ETP Global. Aimed at undergraduates, it covers foundational network theory concepts, circuit analysis, and practical engineering examples."
+      },
+	  {
+        name: "AI & Machine Learning",
+        price: "$150",
+        img: "./books/academics/engineering/9.jpg",
+        description: "The Artificial Intelligence and Machine Learning book (CS3491/Regulation 2021) for Anna University provides a comprehensive guide to intelligent agents, search algorithms, probabilistic reasoning, supervised/unsupervised learning, and neural networks"
+      },
+	  
+	  {
+        name: "VLSI Design",
+        price: "$150",
+        img: "./books/academics/engineering/10.jpg",
+        description: "VLSI Design by A. Shanthi and A. Kavitha is a technical textbook focused on the fundamentals of Very-Large-Scale Integration design, aimed primarily at undergraduate engineering students"
+      },
+	  {
+        name: "CAD/CAM",
+        price: "$150",
+        img: "./books/academics/engineering/11.jpg",
+        description: "CAD/CAM: Principles and Applications is primarily designed to serve as a textbook for undergraduate students of mechanical and allied engineering disciplines."
+      },
+	  {
+        name: "Discrete Mathematics",
+        price: "$150",
+        img: "./books/academics/engineering/12.jpg",
+        description: "It covers core topics like Set Theory, Graph Theory, Mathematical Logic, and Algebraic Structures, featuring 700+ solved examples, 800+ questions, and 300+ diagrams to aid understanding"
+      },
+	  {
+        name: "Intermediate Maths",
+        price: "$150",
+        img: "./books/academics/engineering/13.jpg",
+        description: "Intermediate Maths Academy specializes in comprehensive coaching for 11th and 12th-grade mathematics (IPE), focusing on rigorous preparation for IPE 1A and 1B, particularly following the Telangana/Andhra Pradesh state board syllabus"
+      },
+	  {
+        name: "Sanskrit",
+        price: "$150",
+        img: "./books/academics/engineering/14.jpg",
+        description: "Intermediate Sanskrit books, particularly the Telangana/AP State Board curriculum, focus on enhancing language skills through structured prose, poetry, and grammar"
+      }
+	  
+    ],
+
+  },
+
+  fiction: {
+    story: [
+      {
+        name: "Harry Potter",
+        price: "$100",
+        img: "./books/fiction/story/1.jpg",
+        description: "Harry Potter is a seven-book fantasy series by J.K. Rowling following a young wizards education at Hogwarts School and his battle against the dark wizard Lord Voldemort, who killed his parents"
+      },
+	  {
+        name: "The Alchemist",
+        price: "$100",
+        img: "./books/fiction/story/2.jpg",
+        description: "The Alchemist by Paulo Coelho is a 1988 internationally bestselling novel about Santiago, a young Andalusian shepherd who travels from Spain to the Egyptian pyramids seeking treasure"
+      },
+	  {
+        name: "The Hobbit ",
+        price: "$100",
+        img: "./books/fiction/story/3.jpg",
+        description: "The Hobbit, written by J.R.R. Tolkien and published in 1937, is a classic fantasy novel following Bilbo Baggins, a cozy, home-loving hobbit reluctantly swept into an epic adventure by the wizard Gandalf and thirteen dwarves."
+      },
+	  {
+        name: "Game of Thrones",
+        price: "$100",
+        img: "./books/fiction/story/4.jpg",
+        description: "A Game of Thrones (1996) by George R.R. Martin is an epic fantasy novel launching the A Song of Ice and Fire series. It follows noble families, primarily the Starks, in a brutal power struggle for the Iron Throne of Westeros, alongside the return of magical threats from the North and Targaryen exiles plotting in the East. "
+      },
+	  {
+        name: "Best Fiction",
+        price: "$100",
+        img: "./books/fiction/story/5.jpg",
+        description: "Top fiction books in English often feature immersive world-building, compelling character arcs, and high-stakes emotional narratives. Top choices include classics like Pride and Prejudice and 1984, contemporary hits such as The Silent Patient, and emotional, character-driven stories like Demon Copperhead or Shuggie Bain, offering deep psychological insights and powerful themes. "
+      },
+	  {
+        name: "Gone Girl",
+        price: "$140",
+        img: "./books/fiction/story/6.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "The Kite Runner",
+        price: "$140",
+        img: "./books/fiction/story/7.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "1984",
+        price: "$140",
+        img: "./books/fiction/story/8.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Pride & Prejudice",
+        price: "$140",
+        img: "./books/fiction/story/9.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "The Notebook",
+        price: "$140",
+        img: "./books/fiction/story/10.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "The Great Gatsby",
+        price: "$140",
+        img: "./books/fiction/story/11.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Dune",
+        price: "$140",
+        img: "./books/fiction/story/12.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Demon Coppperhead",
+        price: "$140",
+        img: "./books/fiction/story/13.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "It Ends With Us",
+        price: "$140",
+        img: "./books/fiction/story/14.jpg",
+        description: "Important events from world history."
+      }
+    ],
+  },
+
+  nonfiction: {
+    history: [
+      {
+        name: "Wings of Fire",
+        price: "$140",
+        img: "./books/nonfiction/history/1.jpg",
+        description:" "
+      },
+	  {
+        name: "A brief History of humankind",
+        price: "$140",
+        img: "./books/nonfiction/history/2.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Atomic Habits",
+        price: "$140",
+        img: "./books/nonfiction/history/3.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "8 Rules of love",
+        price: "$140",
+        img: "./books/nonfiction/history/4.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Person of the Decade",
+        price: "$140",
+        img: "./books/nonfiction/history/5.jpg",
+        description: "The Wall Street Journal named Apple CEO Steve Jobs its Person of the Decade for the 2000s (Noughties), highlighting his transformative impact on technology, music, and retail."
+      },
+	  {
+        name: "The Sixth Extinction",
+        price: "$140",
+        img: "./books/nonfiction/history/6.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Becoming Michelle Obama",
+        price: "$140",
+        img: "./books/nonfiction/history/7.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "King A Life",
+        price: "$140",
+        img: "./books/nonfiction/history/8.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Ego is the Enemy",
+        price: "$140",
+        img: "./books/nonfiction/history/9.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Wages for House Work",
+        price: "$140",
+        img: "./books/nonfiction/history/10.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "When Breathe Becomes Air",
+        price: "$140",
+        img: "./books/nonfiction/history/11.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Sunrise On the Reaping",
+        price: "$140",
+        img: "./books/nonfiction/history/12.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "the Panic Years",
+        price: "$140",
+        img: "./books/nonfiction/history/13.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "So good They Can't Ignore you",
+        price: "$140",
+        img: "./books/nonfiction/history/14.jpg",
+        description: "Important events from world history."
+      }
+	  
+    ],
+  },
+
+  competitive: {
+    groups: [
+      
+	  {
+        name: "Indian Polity",
+        price: "$180",
+        img: "./books/competitive/groups/1.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "SSC CGL",
+        price: "$180",
+        img: "./books/competitive/groups/2.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "Banking Awareness",
+        price: "$180",
+        img: "./books/competitive/groups/3.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "Quantitative Aptitude",
+        price: "$180",
+        img: "./books/competitive/groups/4.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "GATE Mathematics",
+        price: "$180",
+        img: "./books/competitive/groups/5.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "General Knowledge",
+        price: "$180",
+        img: "./books/competitive/groups/6.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "GENCO & TRANSCO",
+        price: "$180",
+        img: "./books/competitive/groups/7.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "Assitant Loco Pilot",
+        price: "$180",
+        img: "./books/competitive/groups/8.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "RRB JE",
+        price: "$180",
+        img: "./books/competitive/groups/9.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "NDA",
+        price: "$180",
+        img: "./books/competitive/groups/10.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "CDS",
+        price: "$180",
+        img: "./books/competitive/groups/11.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "Constable",
+        price: "$180",
+        img: "./books/competitive/groups/12.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "UPSC courseware",
+        price: "$180",
+        img: "./books/competitive/groups/13.jpg",
+        description: "Preparation guide for competitive exams."
+      },
+	  {
+        name: "CAT Preparation guide",
+        price: "$180",
+        img: "./books/competitive/groups/14.jpg",
+        description: "Preparation guide for competitive exams."
+      }
+	  
+    ],
+  },
+
+  technology: {
+    programming: [
+      
+	  {
+        name: "Algorithms",
+        price: "$200",
+        img: "./books/technology/programming/1.jpg",
+        description: "Complete beginner to advanced JS guide."
+      },
+	  {
+        name: "The Pragmatic Programmer",
+        price: "$200",
+        img: "./books/technology/programming/2.jpg",
+        description: "Complete beginner to advanced JS guide."
+      },
+	  {
+        name: "Clean code",
+        price: "$200",
+        img: "./books/technology/programming/3.jpg",
+        description: "Complete beginner to advanced JS guide."
+      },
+	  {
+        name: "Python Crash Course",
+        price: "$200",
+        img: "./books/technology/programming/4.jpg",
+        description: "Complete beginner to advanced JS guide."
+      },
+	  {
+        name: "C Language",
+        price: "$200",
+        img: "./books/technology/programming/5.jpg",
+        description: "Complete beginner to advanced JS guide."
+      },
+	  {
+        name: "Python Language",
+        price: "$200",
+        img: "./books/technology/programming/6.jpg",
+        description: "Complete beginner to advanced JS guide."
+      },
+	  {
+        name: "The Full Stack Developer",
+        price: "$200",
+        img: "./books/technology/programming/7.jpg",
+        description: "Complete beginner to advanced JS guide."
+      },
+	  {
+        name: "Machine learning",
+        price: "$140",
+        img: "./books/fiction/story/8.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Artificial Intelligence",
+        price: "$140",
+        img: "./books/fiction/story/9.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Embedded System Design",
+        price: "$140",
+        img: "./books/technology/programming/10.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "React",
+        price: "$140",
+        img: "./books/technology/programming/11.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "C++ Language",
+        price: "$140",
+        img: "./books/technology/programming/12.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "JAVA Programming",
+        price: "$140",
+        img: "./books/technology/programming/13.jpg",
+        description: "Important events from world history."
+      },
+	  {
+        name: "Microprocessors & Microcontrollers",
+        price: "$140",
+        img: "./books/technology/programming/14.jpg",
+        description: "Important events from world history."
+      }
+    ]
+  }
+};
+
+
+let query = localStorage.getItem("searchQuery");
+
+let container = document.getElementById("results");
+if (!query) {
+  container.classList.add("no-result");
+    container.style.gridTemplateColumns = "none"; 
+  container.innerHTML = "<h2>No search found</h2>";
+  throw new Error("No query");
+}
+
+// When results exist:
+container.classList.remove("no-result");
+
+query = query.toLowerCase();
+
+let foundBooks = [];
+let exactMatch = null;
+
+// 🔍 SEARCH LOOP
+for (let category in booksData) {
+  for (let subject in booksData[category]) {
+
+    let books = booksData[category][subject];
+
+    books.forEach((book, index) => {
+
+      let name = (book.name || book.title).toLowerCase();
+
+      // ✅ exact match check
+      if (name === query) {
+        exactMatch = {
+          ...book,
+          category,
+          subject,
+          index
+        };
+      }
+
+      // ✅ word match logic
+      let queryWords = query.split(" ").filter(w => w.length > 0);
+
+      let wordMatch = queryWords.some(word => name.includes(word));
+
+      if (wordMatch) {
+        foundBooks.push({
+          ...book,
+          category,
+          subject,
+          index
+        });
+      }
+
+    });
+
+  }
+}
+
+
+if (exactMatch) {
+  localStorage.setItem("selectedBook", JSON.stringify(exactMatch));
+  window.location.href = "book-details.html";
+}
+
+if (foundBooks.length === 0) {
+
+  container.style.display = "flex";
+  container.style.justifyContent = "center";
+  container.style.alignItems = "center";
+  container.style.height = "200px";
+
+  container.innerHTML = `
+    <h2 style="
+      white-space: nowrap;
+      text-align: center;
+      margin: 0;
+      width: 100%;
+	  color:red;
+    ">
+      No books found
+    </h2>
+  `;
+
+}
+
+// ✅ DISPLAY RESULTS
+foundBooks.forEach(book => {
+
+  container.innerHTML += `
+    <div class="book">
+      <img src="${book.img}" onclick='openBook(${JSON.stringify(book)})'>
+      
+      <h3>${book.name || book.title}</h3>
+      <p>${book.price}</p>
+
+      <button onclick='openBook(${JSON.stringify(book)})'>
+        View
+      </button>
+    </div>
+  `;
+
+});
+
+// ✅ OPEN BOOK
+function openBook(book) {
+  localStorage.setItem("selectedBook", JSON.stringify(book));
+  window.location.href = "book-details.html";
+}
+</script>
+
+</body>
+</html>

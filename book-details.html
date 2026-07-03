@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Details</title>
+  <link rel="stylesheet" href="footer.css">
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --surface: #fffaf3;
+      --text: #241f1a;
+      --muted: #6f6459;
+      --line: rgba(36, 31, 26, 0.12);
+      --accent: #0f766e;
+      --gold: #d99a21;
+      --shadow: 0 18px 45px rgba(36, 31, 26, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #fffaf3 0%, var(--bg) 55%, #edf6f3 100%);
+      padding: clamp(1rem, 4vw, 3rem);
+    }
+
+    .container {
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+      gap: clamp(1.5rem, 5vw, 3rem);
+      align-items: start;
+      padding: clamp(1rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow);
+    }
+
+    .left {
+      overflow: hidden;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(36, 31, 26, 0.1);
+    }
+
+    .left img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+
+    .right h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1;
+    }
+
+    .right h2 {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .right p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .price-box {
+      margin: 1.25rem 0;
+      color: var(--accent);
+      font-size: 1.6rem;
+    }
+
+    .btn {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    button,
+    .home-link {
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      padding: 0.85rem 1.2rem;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover,
+    .home-link:hover {
+      background: #0b5f59;
+      transform: translateY(-1px);
+    }
+
+    .secondary {
+      background: var(--gold);
+      color: var(--text);
+    }
+
+    .secondary:hover {
+      background: #c68816;
+    }
+
+    .empty-state {
+      width: min(680px, 100%);
+      margin: 8vh auto;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow);
+    }
+
+    .cart-toast {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 10;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      width: min(calc(100% - 2rem), 28rem);
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      background: #241f1a;
+      color: #fffaf3;
+      box-shadow: 0 20px 55px rgba(36, 31, 26, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .cart-toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .go-cart {
+      color: var(--gold);
+      cursor: pointer;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .btn button {
+        flex: 1 1 11rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="cart-toast">
+    <span id="toast-msg">Added to cart</span>
+    <span class="go-cart" onclick="goToCart()">Go to Cart</span>
+  </div>
+  <div id="bookDetails"></div>
+
+  <footer class="global-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo"><span>&#128218;</span><strong>BookShop</strong></a>
+        <p>Books for classes, careers, code, and cozy weekend reading.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="books.html?category=academics">Academics</a>
+        <a href="books.html?category=competitive">Competitive</a>
+        <a href="books.html?category=technology">Technology</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="books.html?category=fiction">Fiction</a>
+        <a href="books.html?category=nonfiction">Nonfiction</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="info.html?page=about">About Us</a>
+        <a href="info.html?page=contact">Contact Us</a>
+        <a href="info.html?page=help">Help</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BookShop. All rights reserved.</span>
+      <a href="info.html?page=connect">Connect with us</a>
+    </div>
+  </footer>
+
+  <script>
+    const book = JSON.parse(localStorage.getItem("selectedBook"));
+    const details = document.getElementById("bookDetails");
+
+    if (!book) {
+      details.innerHTML = `
+        <div class="empty-state">
+          <h1>No book selected</h1>
+          <p>Please choose a book from the catalog first.</p>
+          <button onclick="window.location.href='index.html'">Back to home</button>
+        </div>
+      `;
+    } else {
+      details.innerHTML = `
+        <div class="container">
+          <div class="left">
+            <img id="bookImg" src="${book.img}" alt="${book.name || "Book cover"}">
+          </div>
+          <div class="right">
+            <h1>Overview</h1>
+            <h2>${book.name || "Book"}</h2>
+            <p>${book.description || "No description available."}</p>
+            <h3 class="price-box">${book.price || "Price unavailable"}</h3>
+            <div class="btn">
+              <button onclick="addToCart()">Add to Cart</button>
+              <button class="secondary" onclick="buyNow()">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addToCart() {
+      if (!book) return;
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(book);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function buyNow() {
+      window.location.href = "signin.html";
+    }
+
+    function goToCart() {
+      window.location.href = "cart.html";
+    }
+
+    const img = document.getElementById("bookImg");
+    if (img) {
+      img.addEventListener("mousemove", function (event) {
+        const rect = img.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        img.style.transformOrigin = x + "% " + y + "%";
+        img.style.transform = "scale(1.8)";
+      });
+
+      img.addEventListener("mouseleave", function () {
+        img.style.transform = "scale(1)";
+        img.style.transformOrigin = "center";
+      });
+    }
+  </script>
+</body>
+</html>
